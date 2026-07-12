@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blinkit - Grocery Delivery in 10 Minutes</title>
+  <!-- Google Fonts: Outfit -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Top Announcement Bar (Promo banner or alerts) -->
+  <div class="announcement-bar">
+    <span>⚡ Get 20% off on your first order! Use code <strong class="code-badge">BLINKIT20</strong>. Free delivery above ₹99. ⚡</span>
+  </div>
+
+  <!-- Header / Navigation Bar -->
+  <header class="main-header">
+    <div class="header-container">
+      
+      <!-- Logo -->
+      <div class="logo-container" onclick="resetFilters()">
+        <span class="logo-blink">blink</span><span class="logo-it">it</span>
+      </div>
+
+      <!-- Location Selector -->
+      <div class="location-selector" onclick="openLocationModal()">
+        <div class="location-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 21s-8-4.5-8-11.8A8 8 0 0112 2a8 8 0 018 7.2c0 7.3-8 11.8-8 11.8z"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
+        <div class="location-details">
+          <span class="delivery-time">Delivering in 10 mins</span>
+          <span class="delivery-address" id="current-address">Home - Sector 62, Noida, UP...</span>
+        </div>
+        <div class="dropdown-chevron">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+      </div>
+
+      <!-- Search Bar -->
+      <div class="search-bar-wrapper">
+        <div class="search-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </div>
+        <input type="text" id="search-input" placeholder='Search "milk"' onkeyup="handleSearch(event)">
+        <button class="clear-search-btn" id="clear-search" onclick="clearSearch()" style="display: none;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <!-- User Info & Cart CTA -->
+      <div class="header-actions">
+        <button class="login-btn" onclick="openLoginModal()">Login</button>
+        <button class="cart-btn" id="cart-cta" onclick="toggleCartDrawer(true)">
+          <div class="cart-btn-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+          </div>
+          <div class="cart-btn-text" id="cart-btn-label">My Cart</div>
+          <div class="cart-count-badge" id="cart-badge-qty" style="display: none;">0</div>
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- Main Content Wrapper -->
+  <main class="content-container">
+
+    <!-- Promotional Offers Slider / Carousel -->
+    <section class="promo-carousel">
+      <div class="carousel-track-container">
+        <div class="carousel-track" id="carousel-track">
+          <!-- Slide 1: Mango Season -->
+          <div class="carousel-slide slide-gradient-1">
+            <div class="slide-content">
+              <span class="slide-tag">SUMMER SPECIAL</span>
+              <h2>Juicy Mango Season is Here!</h2>
+              <p>Get fresh Alphonso & Safeda delivered at your doorstep in 10 mins.</p>
+              <button class="slide-btn" onclick="filterByCategory('Fruits & Vegetables')">Shop Mangoes 🥭</button>
+            </div>
+            <div class="slide-visual">
+              <div class="mango-illustration">
+                <!-- SVG illustration of mangoes -->
+                <svg viewBox="0 0 100 100" class="floating-svg">
+                  <path d="M30 60 C 20 40, 50 15, 75 30 C 95 45, 80 80, 55 85 C 40 88, 30 75, 30 60 Z" fill="#FFC107" />
+                  <path d="M75 30 C 70 20, 60 10, 50 15 C 55 25, 68 28, 75 30 Z" fill="#4CAF50" />
+                  <ellipse cx="65" cy="50" rx="4" ry="7" fill="#FFF" opacity="0.3" transform="rotate(-30 65 50)"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+          <!-- Slide 2: Breakfast Deal -->
+          <div class="carousel-slide slide-gradient-2">
+            <div class="slide-content">
+              <span class="slide-tag">BREAKFAST DEALS</span>
+              <h2>Super Breakfast Essentials</h2>
+              <p>Up to 15% off on Bread, Butter, Milk & Eggs. Start your morning right!</p>
+              <button class="slide-btn" onclick="filterByCategory('Dairy, Bread & Eggs')">Explore Offers 🍞</button>
+            </div>
+            <div class="slide-visual">
+              <div class="breakfast-illustration">
+                <svg viewBox="0 0 100 100" class="floating-svg">
+                  <rect x="25" y="35" width="45" height="45" rx="5" fill="#FFA726" />
+                  <rect x="30" y="30" width="35" height="8" rx="2" fill="#E65100" />
+                  <rect x="40" y="45" width="15" height="15" fill="#FFEE58" />
+                  <circle cx="75" cy="65" r="15" fill="#FFF" stroke="#FFB74D" stroke-width="2"/>
+                  <circle cx="75" cy="65" r="7" fill="#FFB300" />
+                </svg>
+              </div>
+            </div>
+          </div>
+          <!-- Slide 3: Munchies Deal -->
+          <div class="carousel-slide slide-gradient-3">
+            <div class="slide-content">
+              <span class="slide-tag">MUNCHIES SPECIAL</span>
+              <h2>Craving Late Night Snacks?</h2>
+              <p>Potato chips, chocolates, and carbonated sodas at flat discounted rates.</p>
+              <button class="slide-btn" onclick="filterByCategory('Munchies & Chips')">Stock Up Now 🍿</button>
+            </div>
+            <div class="slide-visual">
+              <div class="snacks-illustration">
+                <svg viewBox="0 0 100 100" class="floating-svg">
+                  <path d="M30 30 L40 85 L70 85 L80 30 Z" fill="#EF5350" />
+                  <rect x="40" y="45" width="30" height="25" fill="#FFCA28" rx="2"/>
+                  <circle cx="45" cy="60" r="10" fill="#EF5350" opacity="0.3"/>
+                  <circle cx="65" cy="55" r="8" fill="#EF5350" opacity="0.3"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Carousel Indicators -->
+      <div class="carousel-indicators">
+        <span class="indicator active" onclick="goToSlide(0)"></span>
+        <span class="indicator" onclick="goToSlide(1)"></span>
+        <span class="indicator" onclick="goToSlide(2)"></span>
+      </div>
+    </section>
+
+    <!-- Categories Circular Grid -->
+    <section class="categories-section">
+      <h2 class="section-title">Shop by Category</h2>
+      <div class="categories-grid" id="categories-container">
+        <!-- Rendered dynamically by script.js -->
+      </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products-section">
+      <div class="products-header">
+        <h2 class="section-title" id="products-heading">Trending Items</h2>
+        <div class="products-filters">
+          <button class="filter-chip active" id="filter-all" onclick="filterByCategory('all')">All Items</button>
+          <div id="dynamic-category-chips" class="dynamic-chips-wrapper">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+      </div>
+      
+      <!-- Container for dynamic product grids -->
+      <div class="products-layout-wrapper">
+        
+        <!-- Left Sidebar Navigation for Desktop -->
+        <aside class="sidebar-categories" id="desktop-sidebar">
+          <ul class="sidebar-list" id="sidebar-list-container">
+            <!-- Rendered dynamically -->
+          </ul>
+        </aside>
+
+        <!-- Product Grid -->
+        <div class="products-grid-container">
+          <div class="search-feedback" id="search-feedback" style="display: none;">
+            No products found matching "<strong id="search-query-text"></strong>". Try searching for "milk", "tomato", or "chips".
+          </div>
+          <div class="products-grid" id="products-grid">
+            <!-- Rendered dynamically by script.js -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Cart Drawer Sidebar -->
+  <div class="cart-drawer-overlay" id="cart-overlay" onclick="toggleCartDrawer(false)"></div>
+  <aside class="cart-drawer" id="cart-drawer">
+    <div class="cart-drawer-header">
+      <div class="cart-header-title">
+        <h3>My Cart</h3>
+        <span class="cart-item-count" id="cart-items-qty-header">(0 items)</span>
+      </div>
+      <button class="close-cart-btn" onclick="toggleCartDrawer(false)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+
+    <!-- Cart Main Content Area -->
+    <div class="cart-drawer-content" id="cart-drawer-content">
+      
+      <!-- Empty Cart State -->
+      <div class="empty-cart-state" id="empty-cart-state">
+        <div class="empty-cart-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 002 1.61h9.72a2 2 0 002-1.61L23 6H6"/></svg>
+        </div>
+        <h4>You don't have any items in your cart</h4>
+        <p>Your favorite groceries are just a click away!</p>
+        <button class="start-shopping-btn" onclick="toggleCartDrawer(false)">Start Shopping</button>
+      </div>
+
+      <!-- Filled Cart State -->
+      <div class="filled-cart-state" id="filled-cart-state" style="display: none;">
+        
+        <!-- Delivery Speed Banner -->
+        <div class="cart-speed-banner">
+          <div class="speed-icon">⚡</div>
+          <div class="speed-text">Delivering to your home in <strong>10 minutes</strong></div>
+        </div>
+
+        <!-- Cart Items List -->
+        <div class="cart-items-list" id="cart-items-list">
+          <!-- Populated dynamically -->
+        </div>
+
+        <!-- Tip Rider Section -->
+        <div class="rider-tip-box">
+          <div class="tip-header">
+            <span>Add a tip for your delivery partner</span>
+            <span class="tip-sub">100% of tips go directly to the rider</span>
+          </div>
+          <div class="tip-options">
+            <button class="tip-chip" onclick="selectTip(10)">₹10</button>
+            <button class="tip-chip" onclick="selectTip(20)">₹20</button>
+            <button class="tip-chip" onclick="selectTip(35)">₹35</button>
+            <button class="tip-chip" onclick="selectTip(50)">₹50</button>
+          </div>
+        </div>
+
+        <!-- Promo Code Accordion -->
+        <div class="promo-box">
+          <div class="promo-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3.82 10.8a1 1 0 010-1.6l8.9-6a1 1 0 011 0l8.9 6a1 1 0 010 1.6l-8.9 6a1 1 0 01-1 0l-8.9-6z"/><path d="M12 2v20"/><path d="M17 12H7"/></svg>
+            <span>Apply Coupon Code</span>
+          </div>
+          <div class="promo-input-group">
+            <input type="text" id="promo-input" placeholder="e.g. BLINKIT20" style="text-transform: uppercase;">
+            <button class="apply-promo-btn" onclick="applyPromoCode()">Apply</button>
+          </div>
+          <div class="promo-feedback" id="promo-feedback"></div>
+        </div>
+
+        <!-- Bill Details Summary -->
+        <div class="bill-details-box">
+          <h4>Bill Details</h4>
+          <div class="bill-row">
+            <span>Item Total</span>
+            <span id="bill-item-total">₹0</span>
+          </div>
+          <div class="bill-row">
+            <span>Delivery Partner Fee</span>
+            <span id="bill-delivery-charge">₹15</span>
+          </div>
+          <div class="bill-row">
+            <span>Handling Charge</span>
+            <span>₹2</span>
+          </div>
+          <div class="bill-row" id="bill-discount-row" style="display: none;">
+            <span>Discount (Promo)</span>
+            <span class="discount-text" id="bill-discount-amount">-₹0</span>
+          </div>
+          <div class="bill-row" id="bill-tip-row" style="display: none;">
+            <span>Rider Tip</span>
+            <span id="bill-tip-amount">₹0</span>
+          </div>
+          <hr class="bill-divider">
+          <div class="bill-row grand-total-row">
+            <span>Grand Total</span>
+            <strong id="bill-grand-total">₹0</strong>
+          </div>
+        </div>
+
+        <!-- Cancellation Policy Banner -->
+        <div class="cancellation-policy">
+          <strong>Cancellation Policy</strong>
+          <p>Orders cannot be cancelled once packed. A 100% cancellation fee applies if cancelled after packing starts.</p>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- Fixed Bottom Checkout Section -->
+    <div class="cart-drawer-footer" id="cart-drawer-footer" style="display: none;">
+      <div class="checkout-summary-bar">
+        <div class="checkout-bill-summary">
+          <span class="total-to-pay" id="footer-total-price">₹0</span>
+          <span class="total-to-pay-label">GRAND TOTAL</span>
+        </div>
+        <button class="proceed-checkout-btn" onclick="proceedToCheckout()">
+          <span>Proceed to Pay</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Location Picker Modal (Simulated Address Entry) -->
+  <div class="modal-overlay" id="location-modal-overlay" onclick="toggleModal('location-modal-overlay', false)">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <h3>Change Delivery Location</h3>
+        <button class="modal-close" onclick="toggleModal('location-modal-overlay', false)">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-desc">Select an address to experience instant delivery</p>
+        <div class="address-options-list">
+          <div class="address-option-item active" onclick="selectAddress('Home - Sector 62, Noida, UP')">
+            <div class="address-icon">🏠</div>
+            <div class="address-details">
+              <strong>Home</strong>
+              <span>Sector 62, Noida, Uttar Pradesh - 201301</span>
+            </div>
+          </div>
+          <div class="address-option-item" onclick="selectAddress('Office - Connaught Place, New Delhi')">
+            <div class="address-icon">🏢</div>
+            <div class="address-details">
+              <strong>Office</strong>
+              <span>Inner Circle, Blocks B & C, Connaught Place, Delhi - 110001</span>
+            </div>
+          </div>
+          <div class="address-option-item" onclick="selectAddress('Gym - Indiranagar, Bengaluru')">
+            <div class="address-icon">💪</div>
+            <div class="address-details">
+              <strong>Gym</strong>
+              <span>100 Feet Rd, Hal 2nd Stage, Indiranagar, Bengaluru - 560038</span>
+            </div>
+          </div>
+        </div>
+        <div class="custom-address-input-box">
+          <label for="custom-address-field">Enter Custom Address</label>
+          <div class="custom-address-row">
+            <input type="text" id="custom-address-field" placeholder="e.g. 504, Block-A, DLF Phase 5, Gurugram">
+            <button onclick="saveCustomAddress()">Set Location</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Login Modal (Simulated Login) -->
+  <div class="modal-overlay" id="login-modal-overlay" onclick="toggleModal('login-modal-overlay', false)">
+    <div class="modal-box small-modal" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <h3 class="login-logo"><span class="logo-blink">blink</span><span class="logo-it">it</span></h3>
+        <button class="modal-close" onclick="toggleModal('login-modal-overlay', false)">&times;</button>
+      </div>
+      <div class="modal-body login-body">
+        <h3>India's last minute app</h3>
+        <p>Log in or sign up to order items instantly</p>
+        <div class="phone-input-group">
+          <span class="country-code">+91</span>
+          <input type="tel" id="login-phone" placeholder="Enter mobile number" maxlength="10">
+        </div>
+        <button class="send-otp-btn" onclick="handleSimulatedLogin()">Continue</button>
+        <div class="login-terms">By continuing, you agree to our Terms of Service & Privacy Policy</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Checkout / Order Status Overlay Modal -->
+  <div class="checkout-overlay" id="checkout-overlay">
+    <div class="checkout-container">
+      
+      <!-- Phase 1: Payment Processing -->
+      <div class="checkout-phase" id="phase-payment">
+        <div class="payment-spinner-container">
+          <div class="loader-circle"></div>
+          <div class="secure-icon">🛡️</div>
+        </div>
+        <h3>Securing Payment...</h3>
+        <p>Connecting with your bank to verify your payment of <strong id="processing-amount">₹0</strong>.</p>
+        <div class="payment-methods-logos">
+          <span>UPI</span> • <span>Cards</span> • <span>NetBanking</span>
+        </div>
+      </div>
+
+      <!-- Phase 2: Order Tracking (Simulating the 10-minute delivery) -->
+      <div class="checkout-phase" id="phase-tracking" style="display: none;">
+        
+        <!-- Sticky Tracking Navbar -->
+        <div class="tracking-nav">
+          <div class="logo-container">
+            <span class="logo-blink">blink</span><span class="logo-it">it</span>
+            <span class="tracking-badge">LIVE TRACKING</span>
+          </div>
+          <div class="tracking-delivery-timer">
+            <span class="eta-label">Arriving In</span>
+            <strong class="eta-countdown" id="tracking-timer">10:00</strong>
+          </div>
+        </div>
+
+        <div class="tracking-layout">
+          <!-- Left: Order Status Cards and Steps -->
+          <div class="tracking-status-panel">
+            <div class="rider-info-card">
+              <div class="rider-avatar">🛵</div>
+              <div class="rider-details">
+                <span class="rider-label">Your Delivery Partner</span>
+                <strong id="rider-name">Ramesh Kumar</strong>
+                <span class="rider-rating">⭐ 4.9 (420 deliveries)</span>
+              </div>
+              <button class="call-rider-btn" onclick="alert('Calling Ramesh... (Simulated)')">Call Partner</button>
+            </div>
+
+            <!-- Steps Progress list -->
+            <ul class="progress-steps-list">
+              <li class="step-item active" id="step-placed">
+                <div class="step-bullet">✓</div>
+                <div class="step-details">
+                  <strong>Order Placed Successfully</strong>
+                  <span class="step-desc" id="time-placed">Just now</span>
+                </div>
+              </li>
+              <li class="step-item" id="step-packing">
+                <div class="step-bullet">2</div>
+                <div class="step-details">
+                  <strong>Store Partner Packing Items</strong>
+                  <span class="step-desc" id="status-packing">Waiting...</span>
+                </div>
+              </li>
+              <li class="step-item" id="step-dispatched">
+                <div class="step-bullet">3</div>
+                <div class="step-details">
+                  <strong>Rider Dispatched</strong>
+                  <span class="step-desc" id="status-dispatched">Rider will pick up soon</span>
+                </div>
+              </li>
+              <li class="step-item" id="step-arrived">
+                <div class="step-bullet">4</div>
+                <div class="step-details">
+                  <strong>Arrived at your Doorstep</strong>
+                  <span class="step-desc" id="status-arrived">Delivering in 10 mins</span>
+                </div>
+              </li>
+            </ul>
+
+            <!-- Feed of Live Updates -->
+            <div class="live-ticker-box">
+              <div class="ticker-header">
+                <span class="ticker-dot"></span> Live Activity Feed
+              </div>
+              <div class="ticker-content" id="ticker-feed-content">
+                Waiting for payment approval...
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Animated Delivery Map -->
+          <div class="tracking-map-panel">
+            <div class="map-view">
+              
+              <!-- Simulated Map Canvas / SVG -->
+              <svg viewBox="0 0 400 300" class="map-svg">
+                <!-- Map Background Details (Streets/Blocks) -->
+                <rect x="0" y="0" width="400" height="300" fill="#E8F5E9" rx="10"/>
+                
+                <!-- Street Grid -->
+                <!-- Street 1 -->
+                <path d="M 50 0 L 50 300 M 150 0 L 150 300 M 250 0 L 250 300 M 350 0 L 350 300" stroke="#FFF" stroke-width="12" />
+                <!-- Street 2 -->
+                <path d="M 0 50 L 400 50 M 0 150 L 400 150 M 0 250 L 400 250" stroke="#FFF" stroke-width="12" />
+                
+                <!-- Buildings Blocks (Greens/Greys) -->
+                <rect x="15" y="15" width="20" height="20" fill="#C8E6C9" rx="3"/>
+                <rect x="65" y="15" width="70" height="20" fill="#C8E6C9" rx="3"/>
+                <rect x="165" y="15" width="70" height="20" fill="#C8E6C9" rx="3"/>
+                <rect x="265" y="15" width="70" height="20" fill="#C8E6C9" rx="3"/>
+
+                <rect x="15" y="65" width="20" height="70" fill="#C8E6C9" rx="3"/>
+                <rect x="65" y="65" width="70" height="70" fill="#C8E6C9" rx="3"/>
+                <rect x="165" y="65" width="70" height="70" fill="#C8E6C9" rx="3"/>
+                <rect x="265" y="65" width="70" height="70" fill="#C8E6C9" rx="3"/>
+
+                <rect x="15" y="165" width="20" height="70" fill="#C8E6C9" rx="3"/>
+                <rect x="65" y="165" width="70" height="70" fill="#C8E6C9" rx="3"/>
+                <rect x="165" y="165" width="70" height="70" fill="#C8E6C9" rx="3"/>
+                <rect x="265" y="165" width="70" height="70" fill="#C8E6C9" rx="3"/>
+                
+                <!-- Blinkit Dark Store (Start Point) -->
+                <circle cx="50" cy="250" r="16" fill="#FDD835" stroke="#F57F17" stroke-width="2"/>
+                <text x="50" y="255" font-family="'Outfit', sans-serif" font-weight="800" font-size="10" fill="#1A1A1A" text-anchor="middle">🛍️</text>
+                <text x="50" y="280" font-family="'Outfit', sans-serif" font-weight="600" font-size="8" fill="#555" text-anchor="middle">Blinkit Store</text>
+
+                <!-- Customer's Home (End Point) -->
+                <circle cx="350" cy="50" r="16" fill="#0C831F" stroke="#1B5E20" stroke-width="2"/>
+                <text x="350" y="55" font-family="'Outfit', sans-serif" font-weight="800" font-size="10" fill="#FFF" text-anchor="middle">🏠</text>
+                <text x="350" y="30" font-family="'Outfit', sans-serif" font-weight="600" font-size="8" fill="#555" text-anchor="middle">Your Home</text>
+
+                <!-- Delivery Path Route -->
+                <path d="M 50 250 L 50 150 L 250 150 L 250 50 L 350 50" fill="none" stroke="#FCDB36" stroke-width="4" stroke-dasharray="8 4" id="map-route"/>
+                
+                <!-- Animated Rider Bike (Moving along the path) -->
+                <g id="map-rider" transform="translate(50, 250)">
+                  <circle cx="0" cy="0" r="12" fill="#0C831F" stroke="#FFF" stroke-width="2" class="pulsing-rider"/>
+                  <text x="0" y="4" font-size="10" text-anchor="middle">🛵</text>
+                </g>
+              </svg>
+
+              <!-- Map Overlay Tip -->
+              <div class="map-overlay-tip">
+                🚴 Rider is carrying a chilled packaging box for fresh/dairy items!
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+        <div class="cancel-tracking-btn-container">
+          <button class="cancel-order-btn" onclick="cancelOrderSim()">Cancel Order</button>
+        </div>
+
+      </div>
+
+      <!-- Phase 3: Order Completed / Success (Delivered!) -->
+      <div class="checkout-phase" id="phase-success" style="display: none;">
+        <!-- Confetti wrapper inside the successful checkout -->
+        <div class="confetti-container" id="confetti-container"></div>
+        <div class="success-icon-badge">✨ 🎉 ✨</div>
+        <div class="success-icon-box">✓</div>
+        <h2>Order Delivered in Record Time!</h2>
+        <p>Yippee! Your groceries were packed with care and delivered by <strong id="success-rider-name">Ramesh Kumar</strong>.</p>
+        
+        <div class="delivered-items-summary">
+          <h4>Delivered Items</h4>
+          <ul id="success-items-list">
+            <!-- Populated dynamically -->
+          </ul>
+          <div class="success-bill-row">
+            <span>Total Amount Paid</span>
+            <strong id="success-paid-total">₹0</strong>
+          </div>
+        </div>
+
+        <button class="done-shopping-btn" onclick="finishCheckoutProcess()">Back to Storefront</button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Footer Section -->
+  <footer class="footer-info">
+    <div class="footer-links-container">
+      <div class="footer-brand-info">
+        <span class="logo-blink">blink</span><span class="logo-it">it</span>
+        <p>India's fastest 10-minute grocery delivery service. Bringing fresh items, cold beverages, instant food, and munchies straight to your doorstep.</p>
+      </div>
+      <div class="footer-column">
+        <strong>Useful Links</strong>
+        <a href="#">About Us</a>
+        <a href="#">Careers</a>
+        <a href="#">Partner Stores</a>
+        <a href="#">Rider Portal</a>
+      </div>
+      <div class="footer-column">
+        <strong>Categories</strong>
+        <a onclick="filterByCategory('Fruits & Vegetables')">Fruits & Vegetables</a>
+        <a onclick="filterByCategory('Dairy, Bread & Eggs')">Dairy, Bread & Eggs</a>
+        <a onclick="filterByCategory('Cold Drinks & Juices')">Cold Drinks & Juices</a>
+        <a onclick="filterByCategory('Munchies & Chips')">Munchies & Snacks</a>
+      </div>
+      <div class="footer-column">
+        <strong>Help & Contact</strong>
+        <a href="#">FAQs</a>
+        <a href="#">Customer Support</a>
+        <a href="#">Refund Policy</a>
+        <a href="#">Terms & Conditions</a>
+      </div>
+    </div>
+    <div class="footer-copyright">
+      &copy; 2026 Blinkit Clone Project. Prepared with ❤️ using HTML, CSS and JS variables.
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
